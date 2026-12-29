@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguimiento campaña Navidad</title>
+<meta name="claude:search" content="Tablero de seguimiento de la campaña de Navidad 2026 de Pollo Sorpresa para directores de punto. Muestra por producto y por punto cuánto se lleva de la meta, el ritmo por día de los cortes 1, 2 y 3, el ritmo que falta para cumplir, los tres arroces juntos y un semáforo de estado. Mismo estilo del tablero de metas: encabezado café y naranja, pestañas, tarjetas y barras de avance.">
+<style>
+/* Línea gráfica del tablero de metas: encabezado café-naranja, pestañas, tarjetas claras, verde de marca. Semáforo aparte de la marca. */
+:root{--bg:#f5f4f0;--surface:#fff;--surface2:#f0eeea;--border:#e0ddd5;--text:#1a1916;--text2:#58554c;--text3:#7d7a70;
+--brand:#1a6e3f;--brand-lt:#e8f5ee;--brand-dk:#134f2d;--on:#fff;
+--ok:#2f9461;--ok-ink:#176b3a;--ok-bg:#e8f5ee;--warn:#e0a21b;--warn-ink:#8a5d00;--warn-bg:#fef6df;--bad:#cf3b2f;--bad-ink:#a3201a;--bad-bg:#fdeceb;
+--radius:12px;--shadow:0 1px 3px rgba(0,0,0,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171613;--surface:#211f1b;--surface2:#2a2722;--border:#38342d;--text:#f1efe9;--text2:#bdb9ad;--text3:#948f84;--brand:#58c28a;--brand-lt:#17261e;--brand-dk:#8fdcb2;--on:#14130f;--ok:#3fb97a;--ok-ink:#7bd9a5;--ok-bg:#16271d;--warn:#e6b04a;--warn-ink:#f0c872;--warn-bg:#2b2412;--bad:#ef6f64;--bad-ink:#f5a39b;--bad-bg:#2e1a18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171613;--surface:#211f1b;--surface2:#2a2722;--border:#38342d;--text:#f1efe9;--text2:#bdb9ad;--text3:#948f84;--brand:#58c28a;--brand-lt:#17261e;--brand-dk:#8fdcb2;--on:#14130f;--ok:#3fb97a;--ok-ink:#7bd9a5;--ok-bg:#16271d;--warn:#e6b04a;--warn-ink:#f0c872;--warn-bg:#2b2412;--bad:#ef6f64;--bad-ink:#f5a39b;--bad-bg:#2e1a18;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.focus{background:var(--bad-bg);border:2px solid var(--bad);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px}
+.focus-t{font-size:15px;font-weight:800;color:var(--bad-ink);margin-bottom:6px}
+.focus-l{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.55}
+.focus-i{margin:0 0 0 20px;display:grid;gap:8px;font-size:13px;line-height:1.6;color:var(--text)}
+.focus-i b{color:var(--bad-ink)}
+.tip{font-size:12px;color:var(--text);background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:6px;padding:8px 10px;line-height:1.55}
+.podio-h{font-size:14px;font-weight:800;margin:4px 0 2px}
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 8px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--md);border-radius:var(--radius);padding:12px 8px;font:inherit;color:var(--text);cursor:pointer}
+.pod:hover{background:var(--surface2)}.pod:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pod.g1{--md:#c9910a;background:linear-gradient(180deg,rgba(201,145,10,.14),var(--surface) 70%)}.pod.g2{--md:#8a929b}.pod.g3{--md:#b06b3b}
+.pod-m{font-size:30px;line-height:1.1}.pod-r{font-size:11px;letter-spacing:.2px;font-weight:700;color:var(--text2)}
+.pod-n{font-size:16px;font-weight:800}.pod-v{font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.pod-s{font-size:11px;color:var(--text2)}.pod-g{font-size:11px;font-weight:700;color:var(--ok-ink);margin-top:3px}
+.podio-n{font-size:12px;color:var(--text2);margin:6px 0 12px}.podio-n.warn{color:var(--warn-ink);font-weight:600}
+.medal{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-left:6px solid var(--md);border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;background:var(--surface);font-size:13px;line-height:1.55;box-shadow:var(--shadow)}
+.medal.g1{--md:#c9910a;background:linear-gradient(90deg,rgba(201,145,10,.14),var(--surface) 60%)}.medal.g2{--md:#8a929b}.medal.g3{--md:#b06b3b}.medal.g4{--md:var(--text3)}
+.medal-i{font-size:30px;line-height:1}
+@media (max-width:560px){.podio{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ══ ENCABEZADO ══ -->
+<style>
+.hero{background:linear-gradient(135deg,#2d0e00 0%,#5a1a00 20%,#8b3a00 40%,#c05a10 65%,#7a2800 85%,#3d1200 100%);padding:34px 20px 30px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,160,30,.12) 0%,transparent 70%)}
+.hero-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 8% 12%,rgba(255,230,160,.8) 0%,transparent 100%),radial-gradient(2px 2px at 35% 8%,rgba(255,200,80,.8) 0%,transparent 100%),radial-gradient(1px 1px at 50% 20%,rgba(255,230,160,.6) 0%,transparent 100%),radial-gradient(2px 2px at 65% 5%,rgba(255,180,40,.7) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 78% 18%,rgba(255,230,160,.7) 0%,transparent 100%),radial-gradient(1px 1px at 90% 35%,rgba(255,200,80,.5) 0%,transparent 100%),radial-gradient(2px 2px at 72% 65%,rgba(255,180,40,.3) 0%,transparent 100%)}
+.hero-inner{position:relative;z-index:1;max-width:1000px;margin:0 auto}
+.hero-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.hero-logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#1a6e3f 0%,#8b1a10 100%);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 12px rgba(0,0,0,.4);flex-shrink:0}
+.hero-brand .name{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.hero-brand .sub{font-size:12px;color:rgba(255,255,255,.62);margin-top:1px}
+.hero-badges{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.hbadge{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.hb-gold{background:rgba(201,145,10,.25);border:1px solid rgba(201,145,10,.5);color:#ffd45e}
+.hb-wh{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85)}
+.hero-lema{font-size:30px;font-weight:900;color:#fff;letter-spacing:-.6px;line-height:1.1;margin-bottom:6px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.hero-lema span{color:#ffd45e}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.72);margin-bottom:20px;max-width:640px}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.hcard{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 16px}
+.hcard .hc-lbl{font-size:10px;color:rgba(255,255,255,.62);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+.hcard .hc-val{font-size:21px;font-weight:800;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.hcard .hc-sub{font-size:11px;color:rgba(255,255,255,.7);margin-top:3px}
+.hcard.gold{background:rgba(201,145,10,.18);border-color:rgba(201,145,10,.4)}
+.hcard.gold .hc-val{color:#ffd45e}
+@media (max-width:520px){.hero{padding:26px 16px 24px}.hero-lema{font-size:24px}.hero-badges{margin-left:0}}
+</style>
+<div class="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-logo">🍗</div>
+      <div class="hero-brand">
+        <div class="name">Pollo Sorpresa</div>
+        <div class="sub">Seguimiento de campaña · Navidad 2026 · Directores de punto</div>
+      </div>
+      <div class="hero-badges">
+        <span class="hbadge hb-gold">🎄 Navidad 2026</span>
+        <span class="hbadge hb-wh" id="hb-corte"></span>
+      </div>
+    </div>
+    <div class="hero-lema">"<span>Eso también</span> es Navidad" 🌟</div>
+    <div class="hero-sub" id="hero-sub"></div>
+    <div class="hero-cards" id="hero-cards"></div>
+  </div>
+</div>
+
+<!-- ══ NAVEGACIÓN ══ -->
+<style>
+.nav-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 16px;display:flex;overflow-x:auto;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.nav-btn{padding:12px 16px;background:none;border:none;border-bottom:3px solid transparent;color:var(--text2);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.nav-btn:hover{color:var(--text)}
+.nav-btn.active{color:var(--brand);border-bottom-color:var(--brand);font-weight:700}
+.nav-btn:focus-visible,.punto-btn:focus-visible,summary:focus-visible,.pcard-go:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pane{display:none;padding:22px 16px 8px;max-width:1100px;margin:0 auto}
+.pane.active{display:block}
+</style>
+<nav class="nav-bar" aria-label="Secciones">
+  <button class="nav-btn active" id="nav-campana" type="button">📊 La campaña</button>
+  <button class="nav-btn" id="nav-punto" type="button">📍 Mi punto</button>
+</nav>
+
+<!-- ══ BASE DE TARJETAS Y FILAS ══ -->
+<style>
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card-title{font-size:14px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card-sub{font-size:12px;color:var(--text2);margin-bottom:14px}
+.notice{background:var(--brand-lt);border:1px solid var(--brand);border-radius:10px;padding:12px 15px;font-size:13px;color:var(--text);margin-bottom:16px;line-height:1.7}
+.notice b{color:var(--brand-dk)}
+.s-ok,.s-done{--st:var(--ok);--st-bg:var(--ok-bg);--st-ink:var(--ok-ink)}
+.s-warn{--st:var(--warn);--st-bg:var(--warn-bg);--st-ink:var(--warn-ink)}
+.s-bad{--st:var(--bad);--st-bg:var(--bad-bg);--st-ink:var(--bad-ink)}
+.s-none{--st:var(--text3);--st-bg:var(--surface2);--st-ink:var(--text2)}
+.ico{flex-shrink:0;color:var(--st)}
+.ico .on-s{stroke:var(--on)}.ico .on-f{fill:var(--on)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;border-radius:999px;font-size:11px;font-weight:700;background:var(--st-bg);color:var(--st-ink);white-space:nowrap}
+.trend{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--text2);white-space:nowrap}
+.trend.up{color:var(--ok-ink)}.trend.down{color:var(--bad-ink)}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--surface2)}
+.bar .fill{height:100%;border-radius:6px;background:var(--st);min-width:3px}
+.bar .tick{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--text);opacity:.8;border-radius:1px}
+.barlbl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--text2);margin-top:6px}
+.barlbl b{color:var(--text);font-variant-numeric:tabular-nums}
+</style>
+
+<!-- ══ PANE: LA CAMPAÑA ══ -->
+<style>
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.kpi-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.kpi-val{font-size:26px;font-weight:800;line-height:1;margin:6px 0 3px;font-variant-numeric:tabular-nums}
+.kpi-sub{font-size:11px;color:var(--text2);margin-bottom:9px}
+.sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.sig{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--st);border-radius:10px;padding:12px 14px}
+.sig .t{font-size:10px;text-transform:uppercase;letter-spacing:.4px;font-weight:700;color:var(--text3)}
+.sig .m{font-size:16px;font-weight:800;margin:5px 0 3px;display:flex;align-items:center;gap:7px;color:var(--st-ink)}
+.sig .d{font-size:12px;color:var(--text2);line-height:1.55}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--text2);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:2px;height:14px;background:var(--text);opacity:.8}
+.prow{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--st);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;display:grid;gap:12px}
+.prow-h{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.prow-n{font-size:15px;font-weight:800}
+.prow-m{font-size:11px;color:var(--text3);font-variant-numeric:tabular-nums}
+.prow-h .sp{flex:1}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.nb{background:var(--surface2);border-radius:8px;padding:8px 10px;position:relative;min-width:0}
+.nb:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--text3);font-weight:700;font-size:14px}
+.nb .l{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.3px;color:var(--text3);font-weight:700}
+.nb .v{display:block;font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.nb .u{font-size:11px;color:var(--text2)}
+.nb.need{background:var(--st-bg);outline:1px solid var(--st);outline-offset:-1px}
+.nb.need .v{color:var(--st-ink)}
+.falta{font-size:12px;color:var(--text2)}
+.falta b{color:var(--text)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:10px}
+.pcard h3{font-size:15px;font-weight:800}
+.pcard .ing{font-size:12px;color:var(--text2)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px}
+.chips .gl{width:100%;font-size:10px;text-transform:uppercase;letter-spacing:.3px;font-weight:700;color:var(--text3);margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border-radius:999px;background:var(--st-bg);color:var(--st-ink);font-weight:700;font-size:11px}
+.pcard-go{margin-top:auto;align-self:flex-start;background:none;border:1px solid var(--brand);color:var(--brand);border-radius:8px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.pcard-go:hover{background:var(--brand-lt)}
+@media (max-width:560px){.nums{grid-template-columns:repeat(2,1fr);gap:10px}.nb:not(:last-child)::after{display:none}.nb .v{font-size:20px}.prow{padding:12px}}
+.nb.now{outline:2px solid var(--text3);outline-offset:-2px}
+.prow.grp{border-left-width:8px;background:var(--surface2);box-shadow:var(--shadow)}
+.prow-tag{font-size:10px;font-weight:700;color:var(--text2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px 8px}
+.sub-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text3);margin:16px 2px 8px}
+.gain{font-size:11px;font-weight:700;color:var(--text2);margin-top:5px}.gain.up{color:var(--ok-ink)}.gain.down{color:var(--bad-ink)}
+.mini-note{font-size:10px;color:var(--warn-ink);margin-top:3px;font-weight:600}
+.note-d{display:inline-block;margin-top:4px;color:var(--warn-ink)}
+.warnbox{background:var(--warn-bg);border-color:var(--warn);color:var(--text)}
+.star{border-color:var(--warn);background:linear-gradient(135deg,var(--warn-bg),var(--surface) 70%)}
+.star-t{font-size:14px;line-height:1.6;margin-bottom:8px}.star-t b{font-variant-numeric:tabular-nums}
+.star-l{margin:0 0 8px 18px;font-size:13px;line-height:1.7;color:var(--text2)}.star-l b{color:var(--text)}
+.star-n{font-size:12px;color:var(--text2)}
+.ctx{border-left:4px solid var(--text3)}.ctx p{font-size:13px;color:var(--text2);line-height:1.65;margin-top:8px}.ctx p b{color:var(--text)}
+.qlist{margin:0 0 0 18px;display:grid;gap:8px;font-size:13px;line-height:1.6}
+</style>
+<main class="pane active" id="pane-campana" aria-labelledby="nav-campana">
+  <div class="notice" id="camp-lectura"></div>
+  <div class="kpi-grid" id="camp-kpis"></div>
+  <div id="camp-enfoque"></div>
+  <div id="camp-cierre"></div>
+  <div id="camp-dosmetas"></div>
+  <div class="card">
+    <div class="card-title">⚡ Lo más importante de esta semana</div>
+    <div class="card-sub">Tres señales de toda la red para saber dónde mirar primero.</div>
+    <div class="sig-grid" id="camp-sig"></div>
+  </div>
+  <div id="camp-estrella"></div>
+  <div class="card">
+    <div class="card-title">🍗 Producto por producto, toda la red</div>
+    <div class="card-sub">Primero todos los arroces juntos y luego cada producto, empezando por lo que más atención necesita.</div>
+    <div class="legend" id="camp-legend"></div>
+    <div id="camp-rows"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📍 Cómo va cada punto</div>
+    <div class="card-sub">Avance del ingreso y en qué producto vamos bien o atrasados en cada punto.</div>
+    <div id="camp-podio"></div>
+    <div class="pgrid" id="camp-puntos"></div>
+  </div>
+  <div id="como-1"></div>
+</main>
+
+<!-- ══ PANE: MI PUNTO ══ -->
+<style>
+.punto-selector{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.punto-btn{padding:8px 15px;border-radius:8px;border:2px solid var(--border);background:var(--surface);color:var(--text2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.punto-btn:hover{border-color:var(--text3);color:var(--text)}
+.punto-btn.active{border-color:var(--brand);background:var(--brand-lt);color:var(--brand-dk)}
+.mhead{display:grid;gap:10px}
+.mhead h2{font-size:20px;font-weight:800}
+.mhead .big{font-size:13px;color:var(--text2)}
+.mhead .big b{font-size:20px;color:var(--text);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--st);border-radius:10px;padding:10px 12px}
+.tile .n{font-size:11px;font-weight:700;color:var(--text2)}
+.tile .v{font-size:24px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--st-ink)}
+.tile .u{font-size:11px;color:var(--text2)}
+.tile .h{font-size:11px;color:var(--text3);margin-top:3px}
+</style>
+<main class="pane" id="pane-punto" aria-labelledby="nav-punto">
+  <div class="punto-selector" id="punto-selector" role="group" aria-label="Elige el punto"></div>
+  <div id="punto-detail"></div>
+  <div id="como-2"></div>
+</main>
+
+<!-- ══ PIE ══ -->
+<style>
+.details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px 18px;margin-bottom:16px}
+.details summary{cursor:pointer;font-weight:700;font-size:13px;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px}
+.details summary::-webkit-details-marker{display:none}
+.details summary::before{content:"▸";color:var(--brand);transition:transform .15s}
+.details[open] summary::before{transform:rotate(90deg)}
+.details dl{display:grid;gap:10px;padding-bottom:14px}
+.details dt{font-weight:700;font-size:12px}
+.details dd{font-size:12px;color:var(--text2);line-height:1.65}
+.footer{text-align:center;padding:20px 16px;font-size:11px;color:var(--text3);border-top:1px solid var(--border);margin-top:8px}
+.tblw{overflow-x:auto;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+.tbl th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.3px;color:var(--text3);font-weight:700;padding:6px 8px;border-bottom:2px solid var(--border)}
+.tbl td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.tot td{border-top:2px solid var(--border);background:var(--surface2)}
+.tbl .sub1{font-size:11px;color:var(--text2);margin-top:3px}
+.tbl td.falta{font-size:12px;color:var(--text2);min-width:200px}
+.cierre-n{font-size:13px;line-height:1.65;color:var(--text2);margin-top:4px}
+.dm-n{margin-bottom:0}
+</style>
+<div class="footer" id="footer"></div>
+
+<script>
+/* ═══ DATOS (se actualizan en cada corte) ═══ */
+const CORTE = {
+  numero: 5, hasta: '28 de diciembre',
+  diaActual: 40, diaAnterior: 33, diasTotal: 43, diasRestantes: 3,
+  c1: {dias: 12, rango: '19 al 30 de nov'},
+  c2: {dias: 7,  rango: '1 al 7 de dic'},
+  c3: {dias: 7,  rango: '8 al 14 de dic'},
+  c4: {dias: 7,  rango: '15 al 21 de dic'},
+  c5: {dias: 7,  rango: '22 al 28 de dic'},
+  falta: '29 al 31 de dic'
+};
+const PRODUCTOS = [
+  {k:'jp2', n:'Combo JP2',          s:'JP2',        tipo:'combo',  precio:46900, margen:0.5574},
+  {k:'cj',  n:'Combo Familiar',     s:'Familiar',   tipo:'combo',  precio:76900, margen:0.5157},
+  {k:'an',  n:'Arroz Navidad',      s:'A. Navidad', tipo:'upsell', precio:5400,  margen:0.7243},
+  {k:'aw',  n:'Arroz Wok',          s:'A. Wok',     tipo:'upsell', precio:5400,  margen:0.62},
+  {k:'ab',  n:'Arroz Blanco',       s:'A. Blanco',  tipo:'upsell', precio:5400,  margen:0.8014},
+  {k:'pa',  n:'Agrandado de Papas', s:'Agrandado',  tipo:'upsell', precio:1900,  margen:0.6589}
+];
+const ARR_KEYS = ['an','aw','ab'];
+const COMBOS = ['jp2','cj'];
+const ARR = {k:'arr', n:'Todos los arroces juntos', s:'Arroces'};
+const PUNTOS = ['Avenida','Centro','Principal','Unicentro','Domicilios'];
+const META = {
+  Avenida:     {jp2:409, cj:102, an:305, aw:229, ab:317, pa:59},
+  Centro:      {jp2:606, cj:65, an:479, aw:305, ab:312, pa:74},
+  Principal:   {jp2:673, cj:186, an:236, aw:161, ab:527, pa:97},
+  Unicentro:   {jp2:404, cj:67, an:189, aw:213, ab:261, pa:53},
+  Domicilios:  {jp2:201, cj:72, an:97, aw:132, ab:155, pa:31},
+};
+const C1 = {
+  Avenida:     {jp2:146, cj:41, an:28, aw:21, ab:29, pa:21},
+  Centro:      {jp2:162, cj:14, an:69, aw:44, ab:45, pa:24},
+  Principal:   {jp2:145, cj:40, an:22, aw:15, ab:49, pa:13},
+  Unicentro:   {jp2:114, cj:19, an:31, aw:35, ab:43, pa:19},
+  Domicilios:  {jp2:53, cj:19, an:34, aw:46, ab:54, pa:8},
+};
+const C2 = {
+  Avenida:     {jp2:104, cj:31, an:16, aw:11, ab:29, pa:41},
+  Centro:      {jp2:93, cj:6, an:61, aw:31, ab:27, pa:6},
+  Principal:   {jp2:104, cj:28, an:0, aw:18, ab:24, pa:22},
+  Unicentro:   {jp2:84, cj:14, an:16, aw:38, ab:19, pa:28},
+  Domicilios:  {jp2:24, cj:16, an:19, aw:56, ab:30, pa:4},
+};
+const C3 = {
+  Avenida:     {jp2:78, cj:20, an:26, aw:19, ab:30, pa:28},
+  Centro:      {jp2:123, cj:15, an:58, aw:54, ab:71, pa:16},
+  Principal:   {jp2:100, cj:28, an:5, aw:10, ab:51, pa:27},
+  Unicentro:   {jp2:75, cj:8, an:17, aw:14, ab:34, pa:22},
+  Domicilios:  {jp2:26, cj:5, an:20, aw:74, ab:31, pa:1},
+};
+const C4 = {
+  Avenida:     {jp2:89, cj:31, an:50, aw:17, ab:12, pa:23},
+  Centro:      {jp2:154, cj:23, an:48, aw:66, ab:61, pa:32},
+  Principal:   {jp2:112, cj:40, an:17, aw:31, ab:62, pa:65},
+  Unicentro:   {jp2:77, cj:6, an:10, aw:14, ab:58, pa:22},
+  Domicilios:  {jp2:34, cj:13, an:30, aw:23, ab:17, pa:6},
+};
+
+const C5 = {
+  Avenida:     {jp2:92, cj:31, an:50, aw:27, ab:37, pa:24},
+  Centro:      {jp2:106, cj:32, an:37, aw:55, ab:51, pa:30},
+  Principal:   {jp2:122, cj:38, an:13, aw:17, ab:64, pa:61},
+  Unicentro:   {jp2:86, cj:8, an:20, aw:18, ab:45, pa:30},
+  Domicilios:  {jp2:40, cj:37, an:31, aw:14, ab:43, pa:14},
+};
+/* Ventas de los últimos 3 días del corte 5 (26 al 28 de dic): ritmo más reciente, sin el efecto del 24 */
+const U3 = {
+  Avenida:     {jp2:38, cj:15, an:14, aw:15, ab:9, pa:6},
+  Centro:      {jp2:38, cj:13, an:16, aw:13, ab:19, pa:8},
+  Principal:   {jp2:41, cj:13, an:4, aw:1, ab:19, pa:19},
+  Unicentro:   {jp2:37, cj:4, an:5, aw:7, ab:20, pa:15},
+  Domicilios:  {jp2:19, cj:5, an:4, aw:7, ab:26, pa:5},
+};
+
+/* Preguntas por punto: cambios fuertes entre cortes (cada cifra está verificada contra las ventas diarias) */
+const PREGUNTAS = {
+  Avenida: [
+    'El 24 de diciembre vendimos 78 unidades, el mejor día de toda la red, y 31 fueron Arroz Navidad (62% de los 50 de la semana). ¿Qué hicimos ese día y cómo lo repetimos?',
+    'El Arroz Blanco pasó de 12 a 37 unidades (21 el 25 de diciembre) y el Arroz Wok de 17 a 27. ¿Qué funcionó?'
+  ],
+  Centro: [
+    'Vendimos 68 y 65 unidades el 22 y 23 de diciembre, y del 24 al 28 entre 31 y 39 por día. ¿Qué cambió después del 23?',
+    'El Combo JP2 bajó de 154 a 106 unidades (−31%) y el Arroz Navidad de 48 a 37 (−23%). ¿Qué pasó?'
+  ],
+  Principal: [
+    'El 22 de diciembre vendimos 73 unidades, nuestro mejor día, y del 23 al 28 entre 27 y 54 por día. ¿Qué hicimos el 22 y cómo lo repetimos en estos 3 días?',
+    'El Arroz Wok bajó de 31 a 17 unidades (−45%) y el Arroz Navidad de 17 a 13. ¿Qué cambió después del repunte del corte anterior?'
+  ],
+  Unicentro: [
+    'El Arroz Navidad se duplicó (de 10 a 20) y el Wok subió de 14 a 18, pero el Blanco bajó de 58 a 45. ¿Cómo estamos ofreciendo los tres arroces?',
+    'El Combo Familiar vendió 8 unidades en el corte y nos faltan 12 para la meta. ¿Qué hacemos distinto en estos 3 días?'
+  ],
+  Domicilios: [
+    'Vendimos 20 Combos Familiar el 24 de diciembre (de 37 en la semana) y con eso cumplimos su meta. ¿Fue un pedido grande o una promoción?',
+    'El Arroz Blanco pasó de 17 a 43 unidades (+153%) y el Wok bajó de 23 a 14. ¿Qué cambió?'
+  ]
+};
+
+/* ═══ CÁLCULO ═══ */
+const TIEMPO = CORTE.diaActual / CORTE.diasTotal;
+const TIEMPO_PREV = CORTE.diaAnterior / CORTE.diasTotal;
+const LIM_OK = 1, LIM_WARN = 0.75, LIM_TREND = 0.10;
+const sumP = (src,k) => PUNTOS.reduce((a,p)=>a+src[p][k],0);
+const sumK = (src,p,keys) => keys.reduce((a,k)=>a+src[p][k],0);
+function calc(c1,c2,c3,c4,c5,meta){
+  const acum=c1+c2+c3+c4+c5, saldo=meta-acum;
+  const r1=c1/CORTE.c1.dias, r2=c2/CORTE.c2.dias, r3=c3/CORTE.c3.dias, r4=c4/CORTE.c4.dias, r5=c5/CORTE.c5.dias, rn=Math.max(saldo,0)/CORTE.diasRestantes;
+  const proy=(acum+r5*CORTE.diasRestantes)/meta;
+  const delta = r4>0 ? (r5-r4)/r4 : (r5>0?1:0);
+  const trend = delta>=LIM_TREND?'up':(delta<=-LIM_TREND?'down':'flat');
+  const status = saldo<=0?'done':(proy>=LIM_OK?'ok':(proy>=LIM_WARN?'warn':'bad'));
+  return {c1,c2,c3,c4,c5,meta,acum,saldo,pct:acum/meta,r1,r2,r3,r4,r5,rn,proy,delta,trend,status};
+}
+const DATA = {};
+PUNTOS.forEach(p=>{
+  DATA[p]={};
+  PRODUCTOS.forEach(pr=>{DATA[p][pr.k]=calc(C1[p][pr.k],C2[p][pr.k],C3[p][pr.k],C4[p][pr.k],C5[p][pr.k],META[p][pr.k]);});
+  const s=(src,keys)=>sumK(src,p,keys);
+  DATA[p].arr=calc(s(C1,ARR_KEYS),s(C2,ARR_KEYS),s(C3,ARR_KEYS),s(C4,ARR_KEYS),s(C5,ARR_KEYS),s(META,ARR_KEYS));
+  DATA[p].cmb=calc(s(C1,COMBOS),s(C2,COMBOS),s(C3,COMBOS),s(C4,COMBOS),s(C5,COMBOS),s(META,COMBOS));
+});
+DATA.Red = {};
+PRODUCTOS.forEach(pr=>{DATA.Red[pr.k]=calc(sumP(C1,pr.k),sumP(C2,pr.k),sumP(C3,pr.k),sumP(C4,pr.k),sumP(C5,pr.k),sumP(META,pr.k));});
+(function(){
+  const f=(x,keys)=>PUNTOS.reduce((a,p)=>a+keys.reduce((b,k)=>b+DATA[p][k][x],0),0);
+  DATA.Red.arr=calc(f('c1',ARR_KEYS),f('c2',ARR_KEYS),f('c3',ARR_KEYS),f('c4',ARR_KEYS),f('c5',ARR_KEYS),f('meta',ARR_KEYS));
+  DATA.Red.cmb=calc(f('c1',COMBOS),f('c2',COMBOS),f('c3',COMBOS),f('c4',COMBOS),f('c5',COMBOS),f('meta',COMBOS));
+})();
+function ingreso(p){
+  let a=0,m=0,prev=0;
+  PRODUCTOS.forEach(pr=>{const d=DATA[p][pr.k]; a+=d.acum*pr.precio; m+=d.meta*pr.precio; prev+=(d.c1+d.c2+d.c3+d.c4)*pr.precio;});
+  return {acum:a,meta:m,pct:a/m,prevPct:prev/m,gain:(a-prev)/m,saldo:m-a};
+}
+function grupo(p,tipo){
+  let a=0,m=0; PRODUCTOS.filter(x=>x.tipo===tipo).forEach(pr=>{a+=DATA[p][pr.k].acum;m+=DATA[p][pr.k].meta;});
+  return {acum:a,meta:m,pct:a/m};
+}
+const unidadesDia = (p,corte) => PRODUCTOS.reduce((a,pr)=>a+(corte===4?C4[p][pr.k]/CORTE.c4.dias:C5[p][pr.k]/CORTE.c5.dias),0);
+/* Cierre de campaña con dos ritmos: el de toda la semana (sem) y el de los últimos 3 días (u3). Referencia, no predicción */
+function cierre(p,modo){
+  if(p==='Red'){
+    const o={ing:0,mg:0,ingM:0,mgM:0,por:{}};
+    PUNTOS.forEach(q=>{const x=cierre(q,modo); o.ing+=x.ing;o.mg+=x.mg;o.ingM+=x.ingM;o.mgM+=x.mgM; Object.keys(x.por).forEach(k=>{const y=o.por[k]||(o.por[k]={dIng:0,dMg:0}); y.dIng+=x.por[k].dIng; y.dMg+=x.por[k].dMg;});});
+    o.pIng=o.ing/o.ingM; o.pMg=o.mg/o.mgM; return o;
+  }
+  let ing=0,mg=0,ingM=0,mgM=0; const por={};
+  PRODUCTOS.forEach(pr=>{
+    const d=DATA[p][pr.k], r=modo==='u3'?U3[p][pr.k]/3:d.r5, u=d.acum+r*CORTE.diasRestantes, v=pr.precio;
+    ing+=u*v; mg+=u*v*pr.margen; ingM+=d.meta*v; mgM+=d.meta*v*pr.margen;
+    por[pr.k]={dIng:(u-d.meta)*v, dMg:(u-d.meta)*v*pr.margen};
+  });
+  return {ing,mg,ingM,mgM,por,pIng:ing/ingM,pMg:mg/mgM};
+}
+/* Rango entre los dos ritmos */
+function rango(p,f){ const a=f(cierre(p,'sem')), b=f(cierre(p,'u3')); return [Math.min(a,b),Math.max(a,b)]; }
+const rMoney=(r,pre,sep)=>{pre=pre||'';return money(r[0])===money(r[1])?pre+money(r[0]):pre+money(r[0])+(sep||' a ')+pre+money(r[1]);};
+const rPct=(r)=>pc(r[0])===pc(r[1])?pc(r[0]):pc(r[0])+' a '+pc(r[1]);
+/* Lo que dejan los arroces sin llegar a su meta (ingreso y margen), en rango */
+function huecoArroz(){
+  const f=g=>x=>-ARR_KEYS.reduce((a,k)=>a+x.por[k][g],0);
+  const mk=g=>{const a=f(g)(cierre('Red','sem')), b=f(g)(cierre('Red','u3')); return [Math.min(a,b),Math.max(a,b)];};
+  return {ing:mk('dIng'),mg:mk('dMg')};
+}
+const ritmoIng = p => PRODUCTOS.reduce((a,pr)=>a+DATA[p][pr.k].r5*pr.precio,0);
+const ORDEN = {bad:0,warn:1,ok:2,done:3};
+const LABEL = {ok:'Adelantado',warn:'Atención',bad:'Atrasado',done:'Meta cumplida'};
+
+/* ═══ FORMATO ═══ */
+const nf = v => Math.round(v).toLocaleString('en-US');
+const rate = v => v===0 ? '0' : (v>=10 ? nf(v) : (Math.round(v*10)/10).toFixed(1));
+const money = v => '$'+(v/1e6).toFixed(1)+'M';
+const pc = v => Math.round(v*100)+'%';
+const sgn = v => (v>0?'+':(v<0?'−':''))+Math.abs(Math.round(v*100))+'%';
+const pts = v => (v>0?'+':(v<0?'−':''))+Math.abs(Math.round(v*100))+' pts';
+const veces = v => (Math.round(v*10)/10).toFixed(1).replace('.0','')+' veces';
+
+/* ═══ ICONOS (forma distinta por estado, no solo color) ═══ */
+function ico(st,size){
+  const s=size||14;
+  const a=`class="ico" width="${s}" height="${s}" viewBox="0 0 16 16" aria-hidden="true"`;
+  if(st==='ok'||st==='done') return `<svg ${a}><circle cx="8" cy="8" r="7.2" fill="currentColor"/><path class="on-s" d="M4.6 8.3l2.3 2.3 4.5-4.7" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if(st==='warn') return `<svg ${a}><path d="M8 1.4L15.2 14.2H.8z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><path class="on-s" d="M8 6v4" stroke-width="1.8" stroke-linecap="round"/><circle class="on-f" cx="8" cy="11.9" r=".95"/></svg>`;
+  return `<svg ${a}><circle cx="8" cy="8" r="7.2" fill="currentColor"/><path class="on-s" d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+}
+function trendHTML(d){
+  if(d.r4===0 && d.r5>0) return `<span class="trend up">▲ Volvimos a vender</span>`;
+  if(d.r4>0 && d.r5===0) return `<span class="trend down">▼ Dejamos de vender</span>`;
+  if(d.trend==='up') return `<span class="trend up">▲ Mejoramos ${sgn(d.delta)}</span>`;
+  if(d.trend==='down') return `<span class="trend down">▼ Bajamos ${sgn(d.delta)}</span>`;
+  return `<span class="trend">▬ Sin cambio</span>`;
+}
+
+/* ═══ COMPONENTES ═══ */
+function barHTML(d,label){
+  const w=Math.min(d.pct,1)*100;
+  return `<div class="bar" role="img" aria-label="${label}: ${pc(d.pct)} de la meta; deberíamos ir en ${pc(TIEMPO)}"><div class="fill" style="width:${w}%"></div><div class="tick" style="left:${TIEMPO*100}%" title="Deberíamos ir en ${pc(TIEMPO)}"></div></div>`;
+}
+function rowHTML(pr,d,grp){
+  const done=d.status==='done';
+  const need = done
+    ? `<div class="nb need"><span class="l">Ya cumplimos</span><span class="v">✓</span><span class="u">${-d.saldo>0?'+'+nf(-d.saldo)+' sobre la meta':'meta exacta'}</span></div>`
+    : `<div class="nb need"><span class="l">Necesitamos</span><span class="v">${rate(d.rn)}</span><span class="u">por día</span></div>`;
+  const falta = done
+    ? `Llevamos <b>${nf(d.acum)}</b> de ${nf(d.meta)}. Podemos seguir vendiendo, todo suma.`
+    : `Nos faltan <b>${nf(d.saldo)} unidades</b> en ${CORTE.diasRestantes} días (${CORTE.falta}).`;
+  return `<div class="prow s-${d.status}${grp?' grp':''}">
+    <div class="prow-h"><span class="prow-n">${pr.n}</span>${grp?'<span class="prow-tag">Navidad + Wok + Blanco</span>':''}<span class="prow-m">meta ${nf(d.meta)}</span><span class="sp"></span>
+      ${trendHTML(d)}<span class="pill">${ico(d.status)}${LABEL[d.status]}</span></div>
+    <div>${barHTML(d,pr.n)}<div class="barlbl"><span><b>${pc(d.pct)}</b> de la meta · ${nf(d.acum)} de ${nf(d.meta)}</span><span>deberíamos ir en ${pc(TIEMPO)}</span></div></div>
+    <div class="nums">
+      <div class="nb"><span class="l">Corte 3</span><span class="v">${rate(d.r3)}</span><span class="u">por día</span></div>
+      <div class="nb"><span class="l">Corte 4</span><span class="v">${rate(d.r4)}</span><span class="u">por día</span></div>
+      <div class="nb now"><span class="l">Corte 5 · ahora</span><span class="v">${rate(d.r5)}</span><span class="u">por día</span></div>
+      ${need}
+    </div>
+    <div class="falta">${falta}</div>
+    ${pr.k==='pa'&&(d.status==='ok'||d.status==='done')?TIP_PITCH:''}
+  </div>`;
+}
+function rowsHTML(p){
+  const list=PRODUCTOS.map(pr=>({pr,d:DATA[p][pr.k]}));
+  list.sort((a,b)=>(ORDEN[a.d.status]-ORDEN[b.d.status])||(a.d.proy-b.d.proy));
+  return rowHTML(ARR,DATA[p].arr,true)+`<div class="sub-h">Cada producto</div>`+list.map(x=>rowHTML(x.pr,x.d)).join('');
+}
+function signals(p){
+  const ds=PRODUCTOS.map(pr=>({pr,d:DATA[p][pr.k]}));
+  const ups=ds.filter(x=>x.d.trend==='up'&&x.d.r5>x.d.r4).sort((a,b)=>(b.d.r5-b.d.r4)-(a.d.r5-a.d.r4));
+  const pend=ds.filter(x=>x.d.saldo>0&&(x.d.status==='bad'||x.d.status==='warn')).sort((a,b)=>a.d.proy-b.d.proy);
+  const A=ups[0]||null, B=pend[0]||null;
+  const C=pend.filter(x=>x!==B&&(x.d.trend==='flat'||x.d.trend==='down'))[0]||null;
+  const out=[];
+  out.push(A?{st:'ok',t:'Lo que más aceleró',m:A.pr.n,d:`Pasamos de ${rate(A.d.r4)} a ${rate(A.d.r5)} por día entre el corte 4 y el corte 5.`}
+            :{st:'none',t:'Lo que más aceleró',m:'Nada aceleró',d:'Ningún producto subió su ritmo por día frente al corte 4.'});
+  out.push(B?{st:B.d.status,t:'Lo que más urge',m:B.pr.n,d:`Hoy vendemos ${rate(B.d.r5)} por día y necesitamos ${rate(B.d.rn)} para llegar a la meta.`}
+            :{st:'ok',t:'Lo que más urge',m:'Todo en ritmo',d:'Con el ritmo actual llegamos a la meta en todos los productos.'});
+  out.push(C?{st:C.d.status,t:'Sin avance o a la baja',m:C.pr.n,d:C.d.trend==='down'?`Bajamos de ${rate(C.d.r4)} a ${rate(C.d.r5)} por día y todavía no alcanzamos la meta.`:`Vendemos casi lo mismo que en el corte 4 (de ${rate(C.d.r4)} a ${rate(C.d.r5)} por día) y no alcanzamos la meta.`}
+            :{st:'ok',t:'Sin avance o a la baja',m:'Sin alertas',d:'Ningún producto atrasado está estancado.'});
+  return out;
+}
+function sigHTML(p){
+  return signals(p).map(s=>`<div class="sig s-${s.st}"><div class="t">${s.t}</div><div class="m">${s.st==='none'?'':ico(s.st,16)}${s.m}</div><div class="d">${s.d}</div></div>`).join('');
+}
+function chipsHTML(p){
+  const g={bad:[],warn:[],ok:[]};
+  PRODUCTOS.forEach(pr=>{const st=DATA[p][pr.k].status; g[st==='done'?'ok':st].push(pr);});
+  const blk=(k,t)=>g[k].length?`<div class="gl">${t}</div>`+g[k].map(pr=>`<span class="chip s-${k}">${ico(k,12)}${pr.s}</span>`).join(''):'';
+  return `<div class="chips">${blk('ok','Adelantado')}${blk('warn','Atención')}${blk('bad','Atrasado')}</div>`;
+}
+const gainHTML = i => `<div class="gain ${i.gain>0?'up':(i.gain<0?'down':'')}">${i.gain>0?'▲':(i.gain<0?'▼':'▬')} ${pts(i.gain)} desde el corte 4</div>`;
+
+/* Mención especial: el punto con el mayor avance de ingreso en el último corte */
+function estrellaPunto(){ return PUNTOS.map(p=>({p,gain:ingreso(p).gain})).sort((a,b)=>b.gain-a.gain)[0].p; }
+function estrella(compact){
+  const p=estrellaPunto();
+  const i=ingreso(p), u4=unidadesDia(p,4), u5=unidadesDia(p,5), cb=DATA[p].cmb, ar=DATA[p].arr;
+  const gapPrev=(TIEMPO_PREV-i.prevPct), gapNow=(TIEMPO-i.pct);
+  const vsT=x=> x>0.005 ? Math.round(x*100)+(Math.round(x*100)===1?' punto':' puntos')+' por debajo del tiempo' : (x<-0.005 ? Math.round(-x*100)+(Math.round(-x*100)===1?' punto':' puntos')+' por delante del tiempo' : 'al día con el tiempo');
+  const pend=PRODUCTOS.map(pr=>({pr,d:DATA[p][pr.k]})).filter(x=>x.d.saldo>0&&(x.d.status==='bad'||x.d.status==='warn')).sort((a,b)=>a.d.proy-b.d.proy)[0];
+  const cierreTxt = pend ? ` Lo que sigue pendiente ${compact?'':'en '+p+' '}es ${pend.pr.n}: ${pc(pend.d.pct)} de su meta y necesitamos ${rate(pend.d.rn)} por día (hoy ${rate(pend.d.r5)}).` : ' Ya cumplimos todo lo que quedaba pendiente.';
+  if(compact) return `<div class="card star"><div class="card-title">⭐ Mención especial: ${p}</div>
+    <div class="star-t">Tuvimos un gran corte. Pasamos de <b>${pc(i.prevPct)}</b> a <b>${pc(i.pct)}</b> de nuestra meta de ingreso: <b>${pts(i.gain)}</b> en un corte, el mayor avance de toda la red.</div>
+    <ul class="star-l">
+      <li>Vendemos <b>${rate(u5)}</b> unidades por día frente a ${rate(u4)} en el corte 4 (${sgn(u5/u4-1)}).</li>
+      <li>Los combos subieron de ${rate(cb.r4)} a <b>${rate(cb.r5)}</b> por día (${sgn(cb.delta)}).</li>
+      <li>Pasamos de ${vsT(gapPrev)} a ${vsT(gapNow)}.</li>
+    </ul>
+    <div class="star-n">Son los días que quedan para cerrar fuerte.${cierreTxt}</div></div>`;
+  return `<div class="card star"><div class="card-title">⭐ Mención especial: ${p}</div>
+    <div class="star-t">${p} pasó de <b>${pc(i.prevPct)}</b> a <b>${pc(i.pct)}</b> de su meta de ingreso: <b>${pts(i.gain)}</b> en un corte, el mayor avance de toda la red.</div>
+    <ul class="star-l">
+      <li>Vende <b>${rate(u5)}</b> unidades por día frente a ${rate(u4)} en el corte 4 (${sgn(u5/u4-1)}).</li>
+      <li>Los combos subieron de ${rate(cb.r4)} a <b>${rate(cb.r5)}</b> por día (${sgn(cb.delta)}).</li>
+      <li>Pasó de ${vsT(gapPrev)} a ${vsT(gapNow)}.</li>
+    </ul>
+    <div class="star-n">Es un ejemplo para todos en los ${CORTE.diasRestantes} días que quedan.${cierreTxt}</div></div>`;
+}
+function preguntasHTML(p){
+  const q=PREGUNTAS[p]||[]; if(!q.length) return '';
+  return `<div class="card"><div class="card-title">💬 Preguntas para ${p}</div><div class="card-sub">Cambios fuertes entre cortes que vale la pena entender. Pensémoslos con el equipo: ayuda a repetir lo que funcionó y corregir lo demás.</div><ul class="qlist">${q.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+function comoHTML(){
+  return `<details class="details"><summary>📖 Cómo leer este tablero</summary><dl>
+    <div><dt>Cortes</dt><dd>El corte 1 (${CORTE.c1.rango}, ${CORTE.c1.dias} días) sirvió para conocer el ritmo real y definir las metas. Los cortes 2 (${CORTE.c2.rango}), 3 (${CORTE.c3.rango}), 4 (${CORTE.c4.rango}) y 5 (${CORTE.c5.rango}) duran ${CORTE.c5.dias} días cada uno y miden cómo vamos con esas metas. Los datos llegan hasta el ${CORTE.hasta}. Los cortes 1 y 2 cuentan en lo que llevamos acumulado, pero ya no se muestran en el ritmo por día.</dd></div>
+    <div><dt>La barra y la marca vertical</dt><dd>La barra es lo que llevamos de la meta de campaña. La marca vertical es dónde deberíamos ir hoy si vendiéramos parejo: día ${CORTE.diaActual} de ${CORTE.diasTotal}, o sea ${pc(TIEMPO)}. Si la barra pasa la marca, vamos adelantados en tiempo. Cuando una meta ya se cumplió, la barra queda llena y el porcentaje muestra cuánto la superamos.</dd></div>
+    <div><dt>Corte 3, corte 4, corte 5 y necesitamos</dt><dd>Son unidades vendidas por día: el promedio diario de cada corte. El corte 5 es el más reciente. "Necesitamos" es lo que nos falta por vender dividido entre los ${CORTE.diasRestantes} días que quedan (${CORTE.falta}). Con tan pocos días, ese número se vuelve muy exigente.</dd></div>
+    <div><dt>Todos los arroces juntos</dt><dd>Suma Arroz Navidad, Arroz Wok y Arroz Blanco como si fueran un solo producto, con una meta que es la suma de las tres. Lo que vendemos de más en un arroz compensa lo que nos falta en otro.</dd></div>
+    <div><dt>Semáforo</dt><dd><b>Adelantado:</b> si seguimos al ritmo del corte 5, llegamos a la meta. <b>Atención:</b> llegaríamos entre el 75% y el 99% de la meta. <b>Atrasado:</b> llegaríamos a menos del 75%. <b>Meta cumplida:</b> ya la alcanzamos.</dd></div>
+    <div><dt>Mejoramos, sin cambio, bajamos</dt><dd>Compara nuestras unidades por día del corte 5 con las del corte 4. ▲ si subieron 10% o más, ▼ si bajaron 10% o más, ▬ si quedaron casi igual.</dd></div>
+    <div><dt>Distancia al BONO</dt><dd>Son las unidades que le faltan a un punto para cumplir a la vez la meta de combos y la de arroces. Cuando llegan a cero, la etiqueta pasa a "BONO ✓ cumplido".</dd></div>
+    <div><dt>El ranking por total ingreso</dt><dd>Ordena los puntos por cuánto llevan de su meta de ingreso, es decir, quién está más cerca de cumplirla o cuánto la pasó.</dd></div>
+    <div><dt>Las dos metas: combos y arroces</dt><dd>La meta de combos suma Combo JP2 y Combo Familiar. La meta de arroces suma Arroz Navidad, Arroz Wok y Arroz Blanco. Cada una se mide en unidades, por punto. Ordenamos los puntos por la más baja de las dos proyecciones: quien tiene las dos cerca del 100% está más cerca de cumplir ambas.</dd></div>
+    <div><dt>Cómo cerraríamos la campaña</dt><dd>Es una referencia con dos ritmos: el de toda la semana del corte 5, que incluye el 24 de diciembre (el mejor día del corte), y el de los últimos 3 días (26 al 28), más bajo. Ambos suponen que el 29, el 30 y el 31 vendemos cada día lo mismo. El margen bruto usa el margen por producto de nuestro análisis de menú.</dd></div>
+    <div><dt>Nuestro enfoque estratégico</dt><dd>Sale de los datos: de dónde viene lo que nos falta y qué productos están más lejos del ritmo que necesitamos.</dd></div>
+    <div><dt>Una advertencia</dt><dd>El 31 de diciembre puede vender distinto a un día normal y no tenemos cómo medirlo. Por eso el cierre es un rango de referencia y no una predicción.</dd></div>
+  </dl></details>`;
+}
+
+/* ═══ PODIO Y ENFOQUE ═══ */
+const PUESTO = ['1.er','2.º','3.er','4.º','5.º'];
+const MEDALLA = ['🥇','🥈','🥉'];
+const gap1 = v => (Math.round(v*1000)/10).toFixed(1);
+function ranking(){ return PUNTOS.map(p=>({p,i:ingreso(p)})).sort((a,b)=>b.i.pct-a.i.pct); }
+function podioHTML(){
+  const r=ranking(), top=r.slice(0,3), resto=r.slice(3);
+  const cls=['g1','g2','g3'];
+  const cards=top.map((x,k)=>`<button type="button" class="pod ${cls[k]}" data-go="punto-${slug(x.p)}" aria-label="${PUESTO[k]} puesto: ${x.p}, ${pc(x.i.pct)} de la meta de ingreso">
+      <span class="pod-m" aria-hidden="true">${MEDALLA[k]}</span><span class="pod-r">${PUESTO[k]} puesto</span><span class="pod-n">${x.p}</span>
+      <span class="pod-v">${pc(x.i.pct)}</span><span class="pod-s">de la meta de ingreso</span><span class="pod-g">${x.i.gain>0?'▲':'▼'} ${pts(x.i.gain)} desde el corte 4</span></button>`).join('');
+  return `<div class="podio-h">🏆 Ranking de la campaña por total ingreso</div>
+    <div class="card-sub">Quién está más cerca de cumplir su meta de ingreso. Todavía quedan ${CORTE.diasRestantes} días para cambiar el orden.</div>
+    <div class="podio">${cards}</div>
+    <div class="podio-n">Seguimos en la carrera: ${resto.map((x,k)=>`${PUESTO[k+3]} ${x.p} (${pc(x.i.pct)}, a ${gap1(top[2].i.pct-x.i.pct)} pts del podio)`).join(' · ')}.</div>`;
+}
+/* Ritmo del último corte frente a otro punto: ¿lo alcanzamos a este paso? */
+function ritmoVs(me,o){
+  const dm=me.i.gain, dr=o.i.gain, base=`En el último corte avanzamos <b>${pts(dm)}</b> y ${o.p} <b>${pts(dr)}</b>`;
+  if(dm>dr){
+    const cortes=(o.i.pct-me.i.pct)/(dm-dr);
+    return cortes<=CORTE.diasRestantes/7 ? `${base}: si mantenemos esa diferencia, alcanzamos a ${o.p} antes de que termine la campaña.` : `${base}: vamos cerrando la brecha con ${o.p}, falta acelerar un poco más.`;
+  }
+  return `${base}: para pasar a ${o.p} tenemos que avanzar más que ese punto cada semana.`;
+}
+function medallaHTML(p){
+  const r=ranking(), idx=r.findIndex(x=>x.p===p), me=r[idx];
+  const cls=['g1','g2','g3','g4','g4'][idx];
+  const gp=j=>r[j].i.pct-me.i.pct, pe=j=>{const v=gp(j)*me.i.meta; return v<1e6?'$'+nf(Math.round(v/1000))+' mil':money(v);};
+  const q=CORTE.diasRestantes, LEJOS=0.08, ri=ritmoIng(p);
+  let tit,t;
+  if(idx===0){
+    const o=r[1], seg=o.i.gain>me.i.gain ? `${o.p} avanzó más que nosotros en el último corte (${pts(o.i.gain)} frente a ${pts(me.i.gain)}), así que no nos confiemos.` : `Avanzamos más que ${o.p} en el último corte (${pts(me.i.gain)} frente a ${pts(o.i.gain)}): sigamos así.`;
+    tit='¡Vamos de líderes!'; t=`Le sacamos <b>${gap1(gp(1)*-1)} puntos</b> a ${o.p}, que va 2.º. A defender el primer lugar los ${q} días que quedan. ${seg}`;
+  } else if(idx===1){
+    if(gp(0)>LEJOS){
+      const o=r[2], seg=o.i.gain>me.i.gain?'no nos confiemos':'sigamos así';
+      tit='¡Vamos 2.º y hay que defenderlo!'; t=`Estamos a <b>${gap1(gp(0))} puntos</b> de ${r[0].p}, difícil de alcanzar en ${q} días. Lo que sí podemos es defender el 2.º: le llevamos <b>${gap1(-gp(2))} puntos</b> a ${o.p}. En el último corte avanzamos <b>${pts(me.i.gain)}</b> y ${o.p} <b>${pts(o.i.gain)}</b>: ${seg}.`;
+    } else { tit='¡El primer puesto está a la vista!'; t=`Estamos a <b>${gap1(gp(0))} puntos</b> de ${r[0].p} (unos ${pe(0)} en ventas). Con empuje en estos ${q} días podemos alcanzar a ${r[0].p}. ${ritmoVs(me,r[0])}`; }
+  } else if(idx===2){
+    tit='¡Estamos en el podio y podemos escalar!'; t=`Estamos a <b>${gap1(gp(1))} puntos</b> del 2.º puesto (${r[1].p}) y a ${gap1(gp(0))} del 1.º (${r[0].p}). ${ritmoVs(me,r[1])} ${r[3].p} nos sigue a ${gap1(me.i.pct-r[3].i.pct)} puntos: a defender el podio.`;
+  } else {
+    const falta = me.i.saldo>0 ? `Nos faltan ${money(me.i.saldo)} para nuestra meta (${money(me.i.saldo/q)} por día frente a ${money(ri)} que vendemos hoy).` : 'Ya cumplimos nuestra meta de ingreso: todo lo que vendamos suma.';
+    if(gp(2)>LEJOS){
+      tit='¡A cerrar lo más fuerte posible!'; t=`El podio quedó a <b>${gap1(gp(2))} puntos</b> (unos ${pe(2)} en ventas), difícil de alcanzar en ${q} días. Lo que sí podemos es acercarnos a nuestra meta. ${falta}`;
+    } else {
+      tit='¡Todavía podemos entrar al podio!';
+      t=`Estamos a <b>${gap1(gp(2))} puntos</b> del podio (${r[2].p} es 3.er, unos ${pe(2)} en ventas). Quedan ${q} días. ${falta} ${ritmoVs(me,r[2])}`;
+    }
+  }
+  return `<div class="medal ${cls}"><span class="medal-i" aria-hidden="true">${idx<3?MEDALLA[idx]:'🏁'}</span><div><b>${PUESTO[idx]} puesto · ${tit}</b><br>${t}</div></div>`;
+}
+/* Qué parte de lo que nos falta de ingreso está en unos productos (saldo neto en pesos) */
+function saldoShare(p,keys){
+  let tot=0,part=0;
+  PRODUCTOS.forEach(pr=>{const v=DATA[p][pr.k].saldo*pr.precio; tot+=v; if(keys.includes(pr.k)) part+=v;});
+  return part/tot;
+}
+const PRECIO_ARROZ = PRODUCTOS.find(x=>x.k==='an').precio, PRECIO_PA = PRODUCTOS.find(x=>x.k==='pa').precio;
+const TIP_PITCH = `<div class="tip">💡 Como esta meta ya está cumplida, en el pitch de venta empecemos por los arroces antes que por las papas: cada arroz aporta $${nf(PRECIO_ARROZ)} y el agrandado $${nf(PRECIO_PA)}.</div>`;
+/* Arroz más lejos de su ritmo: el que necesita más veces lo que vende hoy */
+function masLejano(p){
+  return PRODUCTOS.filter(x=>ARR_KEYS.includes(x.k)&&DATA[p][x.k].saldo>0)
+    .map(x=>({pr:x,d:DATA[p][x.k],m:DATA[p][x.k].rn/Math.max(DATA[p][x.k].r5,0.1)})).sort((a,b)=>b.m-a.m)[0];
+}
+const veces1 = v => (Math.round(v*10)/10).toFixed(1).replace('.0','');
+function enfoqueItems(p){
+  const d=DATA[p], v=x=>rate(x.r5), n=x=>rate(x.rn), q=CORTE.diasRestantes;
+  if(p==='Red'){
+    const ing=ingreso('Red'), H=huecoArroz(), lentos=PUNTOS.filter(x=>['warn','bad'].includes(DATA[x].cmb.status));
+    return {lead:`Ya pasamos la meta de ingreso (${pc(ing.pct)}). En los ${q} días que quedan seguimos empujando combos, que ya superaron su meta, y sostenemos los arroces, que dejan buen margen.`,items:[
+      `<b>Ingreso: ya cumplido, a cerrar fuerte.</b> Llevamos ${money(ing.acum)} de ${money(ing.meta)}. Con el ritmo de la semana pasada cerraríamos entre ${rMoney(rango('Red',x=>x.ing),'',' y ')} (${rPct(rango('Red',x=>x.pIng))} de la meta).`,
+      `<b>Combos: seguir empujando.</b> Pasamos su meta (${nf(d.cmb.acum)} de ${nf(d.cmb.meta)}) y siguen firmes (${sgn(d.cmb.delta)} esta semana)${lentos.length?`; ${lentos.join(' y ')} todavía necesita${lentos.length>1?'n':''} acelerar para cumplir los suyos`:''}.`,
+      `<b>Arroces: sostener el ritmo, no soltarlo.</b> Van en ${pc(d.arr.pct)} de su meta y cerrarían en ${pc(d.arr.proy)}; no es realista alcanzarla. Dejan buen margen: lo que no vendemos de arroces son unos ${rMoney(H.ing,'',' y ')} de ingreso y ${rMoney(H.mg,'',' y ')} de margen, que los combos ya tapan.`,
+      `<b>En el pitch de venta, arroces antes que papas.</b> El Agrandado ya va en ${pc(d.pa.pct)} de su meta y cada arroz aporta $${nf(PRECIO_ARROZ)} frente a $${nf(PRECIO_PA)} del agrandado.`]};
+  }
+  const i=ingreso(p), ri=ritmoIng(p);
+  if(p==='Avenida') return {lead:`Ya cumplimos los combos y el Agrandado y vamos de líderes. En los ${q} días que quedan sumamos combos y no soltamos los arroces.`,items:[
+    `<b>Combos: cada uno suma.</b> Ya pasamos su meta (${nf(d.cmb.acum)} de ${nf(d.cmb.meta)}). Combo JP2: vendemos ${v(d.jp2)} por día. Combo Familiar: ${v(d.cj)}.`,
+    `<b>Arroces: sostener el ritmo.</b> Subieron de ${rate(d.arr.r4)} a ${v(d.arr)} por día (${sgn(d.arr.delta)}): el Arroz Blanco pasó de ${rate(d.ab.r4)} a ${v(d.ab)} y el Wok de ${rate(d.aw.r4)} a ${v(d.aw)}. La meta ya no se alcanza (cerraríamos en ${pc(d.arr.proy)}), pero dejan margen.`]};
+  if(p==='Centro') return {lead:'Los combos ya pasaron su meta. El ritmo bajó después del 23 de diciembre: lo que más ayuda ahora es volver al nivel de los primeros días del corte.',items:[
+    `<b>Combos: cada uno suma.</b> Combo JP2 bajó de ${rate(d.jp2.r4)} a ${v(d.jp2)} por día; Combo Familiar subió de ${rate(d.cj.r4)} a ${v(d.cj)}.`,
+    `<b>Arroces: sostener lo que se pueda.</b> Los tres juntos bajaron de ${rate(d.arr.r4)} a ${v(d.arr)} por día. Arroz Navidad es el más lejano: ${pc(d.an.pct)} de su meta.`]};
+  if(p==='Principal') return {lead:`Somos el único punto que no llega a su meta de ingreso: nos faltan ${money(i.saldo)} y quedan ${q} días (${money(i.saldo/q)} por día frente a ${money(ri)} que vendemos hoy). Lo que más mueve son los combos.`,items:[
+    `<b>Combo JP2: donde más podemos sumar.</b> Vendemos ${v(d.jp2)} por día y necesitamos ${n(d.jp2)} (${veces1(d.jp2.rn/d.jp2.r5)} veces lo de hoy).`,
+    `<b>Combo Familiar: vamos en ritmo, sigamos.</b> Vendemos ${v(d.cj)} por día y necesitamos ${n(d.cj)}.`,
+    `<b>Arroces con el pitch por delante.</b> Los tres juntos vendemos ${v(d.arr)} por día. El Agrandado ya está cumplido: el cliente que pida papas, que también lleve arroz.`]};
+  if(p==='Unicentro'){
+    const dias=i.saldo/ri;
+    return {lead:`Estamos a ${money(i.saldo)} de la meta de ingreso: al ritmo de hoy la cruzamos en ${dias<1?'menos de un día de ventas':rate(dias)+' días'}. Después, todo suma.`,items:[
+    `<b>Combo Familiar: lo único que falta en combos.</b> Llevamos ${nf(d.cj.acum)} de ${nf(d.cj.meta)}; nos faltan ${nf(d.cj.saldo)}. Necesitamos ${n(d.cj)} por día y vendemos ${v(d.cj)}.`,
+    `<b>Arroces: sostener el ritmo.</b> Arroz Navidad pasó de ${rate(d.an.r4)} a ${v(d.an)} por día y el Wok de ${rate(d.aw.r4)} a ${v(d.aw)}; el Blanco bajó de ${rate(d.ab.r4)} a ${v(d.ab)}. Cerraríamos en ${pc(d.arr.proy)} de su meta.`]};
+  }
+  return {lead:`Cumplimos los tres arroces, el Agrandado y el Combo Familiar. Solo nos falta el Combo JP2: ${nf(d.jp2.saldo)} unidades en ${q} días.`,items:[
+    `<b>Combo JP2: lo que nos falta para cumplir las dos metas.</b> Necesitamos ${n(d.jp2)} por día y vendemos ${v(d.jp2)}. Como grupo de combos solo nos faltan ${nf(d.cmb.saldo)} unidades.`,
+    `<b>Arroces y Familiar: seguir.</b> Los tres arroces llevan ${pc(d.arr.pct)} de su meta y el Familiar ${pc(d.cj.pct)}: lo que vendamos de más suma ingreso y margen.`]};
+}
+function enfoqueHTML(p){
+  const e=enfoqueItems(p);
+  return `<div class="focus"><div class="focus-t">🎯 Nuestro enfoque estratégico${p==='Red'?' en toda la red':''}</div>${e.lead?`<div class="focus-l">${e.lead}</div>`:''}<ol class="focus-i">${e.items.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+}
+
+/* ═══ CIERRE DE CAMPAÑA Y LAS DOS METAS ═══ */
+const stP = x => x>=1?'ok':(x>=0.75?'warn':'bad');
+function cierreHTML(){
+  const ing=ingreso('Red'), H=huecoArroz(), cmbS=COMBOS.reduce((a,k)=>a+cierre('Red','sem').por[k].dIng,0);
+  const gI=x=>x.ing, gM=x=>x.mg, pI=x=>x.pIng, pM=x=>x.pMg;
+  const by=PUNTOS.map(p=>({p,i:rango(p,gI),m:rango(p,gM),pi:rango(p,pI),pm:rango(p,pM)}));
+  const R={i:rango('Red',gI),m:rango('Red',gM),pi:rango('Red',pI),pm:rango('Red',pM)}, mgM=cierre('Red','sem').mgM, ingM=cierre('Red','sem').ingM;
+  const bajo=by.filter(x=>x.pi[1]<1).map(x=>`${x.p} (${rPct(x.pi)})`);
+  const cell=(r,pr)=>{const st=stP(pr[0]);return `<td class="num">${rMoney(r)}</td><td><span class="pill s-${st}">${ico(st,12)}${rPct(pr)}</span></td>`;};
+  return `<div class="card"><div class="card-title">📈 Cómo cerraríamos la campaña si seguimos así</div>
+    <div class="card-sub">Referencia con dos ritmos: el de toda la semana (incluye el 24 de diciembre, el mejor día del corte) y el de los últimos 3 días (26 al 28), más bajo. Ambos suponen que el 29, el 30 y el 31 vendemos cada día lo mismo.</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-lbl">Ingreso al cierre</div><div class="kpi-val">${rMoney(R.i)}</div><div class="kpi-sub">${rPct(R.pi)} de la meta de ${money(ingM)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Margen bruto al cierre</div><div class="kpi-val">${rMoney(R.m)}</div><div class="kpi-sub">${rPct(R.pm)} del margen que daría cumplir todas las metas (${money(mgM)})</div></div>
+      <div class="kpi"><div class="kpi-lbl">Lo que dejarían los arroces</div><div class="kpi-val">${rMoney(H.ing,'−')}</div><div class="kpi-sub">de ingreso y ${rMoney(H.mg,'−')} de margen por no llegar a su meta</div></div>
+    </div>
+    <div class="cierre-n">Ya llevamos ${money(ing.acum)}, el ${pc(ing.pct)} de la meta de ingreso. Los combos hacen todo el trabajo: quedarían ${money(cmbS)} de ingreso por encima de su meta, mientras los arroces cerrarían en ${pc(DATA.Red.arr.proy)} de la suya. Por eso la indicación es sostener el ritmo en arroces, que dejan margen, y empujar los combos.${bajo.length?` ${bajo.join(' y ')} ${bajo.length>1?'cerrarían':'cerraría'} por debajo de su meta de ingreso.`:''}</div>
+    <div class="tblw"><table class="tbl"><thead><tr><th>Punto</th><th class="num">Ingreso al cierre</th><th>% de su meta</th><th class="num">Margen al cierre</th><th>% de su meta</th></tr></thead><tbody>
+    ${by.map(x=>`<tr><td><b>${x.p}</b></td>${cell(x.i,x.pi)}${cell(x.m,x.pm)}</tr>`).join('')}
+    <tr class="tot"><td><b>Toda la red</b></td>${cell(R.i,R.pi)}${cell(R.m,R.pm)}</tr></tbody></table></div></div>`;
+}
+function dmEstado(d){ return d.status==='done'?'Cumplida':(d.status==='ok'?'En ritmo':LABEL[d.status]); }
+function dmFalta(p){
+  const c=DATA[p].cmb, a=DATA[p].arr, out=[];
+  [['Combos',c],['Arroces',a]].forEach(([n,d])=>{ if(d.status!=='done'&&d.status!=='ok') out.push(`${n}: necesitamos ${rate(d.rn)} por día (hoy ${rate(d.r5)})`); });
+  return out.length?out.join('. '):'Vamos en ritmo en las dos.';
+}
+/* Distancia al BONO: unidades que faltan para cumplir las dos metas (combos y arroces) */
+function distBono(p){
+  const c=DATA[p].cmb, a=DATA[p].arr, fc=Math.max(c.saldo,0), fa=Math.max(a.saldo,0), tot=fc+fa;
+  const st=tot===0?'done':stP(Math.min(c.proy,a.proy));
+  const partes=[fc>0?`${nf(fc)} de combos`:'',fa>0?`${nf(fa)} de arroces`:''].filter(Boolean).join(' y ');
+  return {tot,fc,fa,st,
+    pill:tot===0?'BONO ✓ cumplido':`BONO · faltan ${nf(tot)} ${tot===1?'unidad':'unidades'}`,
+    txt:tot===0?'Cumplió las dos metas.':`Faltan ${partes}.`};
+}
+function dmRanking(){ return PUNTOS.map(p=>({p,c:DATA[p].cmb,a:DATA[p].arr,s:Math.min(DATA[p].cmb.proy,DATA[p].arr.proy)})).sort((x,y)=>y.s-x.s); }
+function dosMetasHTML(){
+  const r=dmRanking(), L=r[0];
+  const desc=(n,d)=>d.status==='done'?`ya cumplió ${n}`:(d.status==='ok'?`va en ritmo en ${n}`:`le falta acelerar ${n}`);
+  const duros=PUNTOS.filter(p=>!['done','ok'].includes(DATA[p].arr.status)).length;
+  const cell=d=>{const st=d.status==='done'?'done':(d.status==='ok'?'ok':d.status);return `<span class="pill s-${st}">${ico(st,12)}${dmEstado(d)}</span><div class="sub1">${pc(d.pct)} de la meta · cerraríamos en ${pc(d.proy)}</div>`;};
+  return `<div class="card"><div class="card-title">🎯 Las dos metas: combos y arroces</div>
+    <div class="card-sub">Cumplir las dos exige llegar al 100% de la meta de combos (JP2 + Familiar) y al 100% de la de arroces (Navidad + Wok + Blanco) en el mismo punto. Ordenamos los puntos por lo cerca que están de lograr ambas con el ritmo del corte 5. La columna <b>Distancia al BONO</b> dice cuántas unidades faltan hoy para cumplir las dos.</div>
+    <div class="notice dm-n">Hoy el más cerca es <b>${L.p}</b>: ${desc('los arroces',L.a)} y ${desc('los combos',L.c)}. En <b>${duros} de los 5 puntos</b> lo que más separa de cumplir las dos metas son los arroces, y ahí la meta queda lejos: sostenemos su ritmo y tapamos el hueco con combos.</div>
+    <div class="tblw"><table class="tbl"><thead><tr><th>Punto</th><th>Combos</th><th>Arroces</th><th>Distancia al BONO</th></tr></thead><tbody>
+    ${r.map((x,k)=>`<tr><td><b>${k+1}. ${x.p}</b></td><td>${cell(x.c)}</td><td>${cell(x.a)}</td><td class="falta">${(b=>`<span class="pill s-${b.st}">${ico(b.st,12)}${b.pill}</span><div class="sub1">${b.txt}</div><div class="sub1">${dmFalta(x.p)}</div>`)(distBono(x.p))}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+}
+function dosMetasPuntoHTML(p){
+  const r=dmRanking(), pos=r.findIndex(x=>x.p===p)+1, c=DATA[p].cmb, a=DATA[p].arr;
+  const tl=(n,d)=>`<div class="tile s-${d.status}"><div class="n">${n}</div>`+(d.status==='done'?`<div class="v">Cumplida</div><div class="u">${nf(d.acum)} de ${nf(d.meta)}</div>`:`<div class="v">${rate(d.rn)}</div><div class="u">por día</div><div class="h">hoy vendemos ${rate(d.r5)} · cerraríamos en ${pc(d.proy)}</div>`)+`</div>`;
+  return `<div class="card"><div class="card-title">🎯 Las dos metas: combos y arroces</div>
+    <div class="card-sub">Para cumplir las dos hay que llegar al 100% de combos (JP2 + Familiar) y al 100% de arroces (Navidad + Wok + Blanco). Hoy ocupamos el <b>puesto ${pos} de 5</b> entre los puntos más cerca de lograr ambas.</div>
+    <div class="tiles">${tl('Combos',c)}${tl('Arroces',a)}</div>
+    <div class="falta" style="margin-top:10px">${(b=>`<span class="pill s-${b.st}">${ico(b.st,12)}${b.pill}</span> <span>${b.txt}</span><div style="margin-top:6px">${dmFalta(p)}</div>`)(distBono(p))}</div></div>`;
+}
+
+/* ═══ PANE: LA CAMPAÑA ═══ */
+function renderCampana(){
+  const ing=ingreso('Red'), cb=grupo('Red','combo'), up=grupo('Red','upsell');
+  const mini=d=>`<div class="bar s-none" style="--st:var(--brand)"><div class="fill" style="width:${Math.min(d.pct,1)*100}%"></div><div class="tick" style="left:${TIEMPO*100}%"></div></div>`;
+  $('#camp-kpis').innerHTML=
+    `<div class="kpi"><div class="kpi-lbl">Ingreso acumulado</div><div class="kpi-val">${money(ing.acum)}</div><div class="kpi-sub">${pc(ing.pct)} de la meta de ${money(ing.meta)} · ${pts(ing.gain)} desde el corte 4</div>${mini(ing)}</div>`+
+    `<div class="kpi"><div class="kpi-lbl">Combos vendidos</div><div class="kpi-val">${nf(cb.acum)}</div><div class="kpi-sub">${pc(cb.pct)} de la meta de ${nf(cb.meta)}</div>${mini(cb)}</div>`+
+    `<div class="kpi"><div class="kpi-lbl">Adicionales vendidos</div><div class="kpi-val">${nf(up.acum)}</div><div class="kpi-sub">${pc(up.pct)} de la meta de ${nf(up.meta)}</div>${mini(up)}</div>`+
+    `<div class="kpi"><div class="kpi-lbl">Tiempo de campaña</div><div class="kpi-val">${pc(TIEMPO)}</div><div class="kpi-sub">día ${CORTE.diaActual} de ${CORTE.diasTotal} · faltan ${CORTE.diasRestantes} días</div></div>`;
+  const g={ok:[],warn:[],bad:[]};
+  PRODUCTOS.forEach(pr=>{const st=DATA.Red[pr.k].status;g[st==='done'?'ok':st].push(pr.n);});
+  const parts=[];
+  if(g.ok.length) parts.push(`<b>Adelantados:</b> ${g.ok.join(', ')}.`);
+  if(g.warn.length) parts.push(`<b>Atención:</b> ${g.warn.join(', ')}.`);
+  if(g.bad.length) parts.push(`<b>Atrasados:</b> ${g.bad.join(', ')}.`);
+  const ar=DATA.Red.arr, pos=ing.pct>=TIEMPO?'por delante del tiempo':'por detrás del tiempo';
+  $('#camp-lectura').innerHTML=`<b>Así va la campaña en toda la red.</b> ${ing.pct>=1?`Ya pasamos la meta de ingreso: llevamos ${(ing.pct*100).toFixed(1)}% (${money(ing.acum)} de ${money(ing.meta)})`:`Llevamos ${pc(ing.pct)} de la meta de ingreso`} en ${pc(TIEMPO)} del tiempo: vamos ${pos}. ${parts.join(' ')}<br>Los tres arroces juntos llevamos <b>${pc(ar.pct)}</b> de su meta: necesitamos ${rate(ar.rn)} por día y hoy vendemos ${rate(ar.r5)}.`;
+  $('#camp-enfoque').innerHTML=enfoqueHTML('Red');
+  $('#camp-cierre').innerHTML=cierreHTML();
+  $('#camp-dosmetas').innerHTML=dosMetasHTML();
+  $('#camp-sig').innerHTML=sigHTML('Red');
+  $('#camp-estrella').innerHTML=estrella(false);
+  $('#camp-legend').innerHTML=`<span><i></i> Marca: dónde deberíamos ir hoy (${pc(TIEMPO)})</span><span>▲ mejoramos · ▬ sin cambio · ▼ bajamos, frente al corte 4</span>`;
+  $('#camp-rows').innerHTML=rowsHTML('Red');
+  $('#camp-podio').innerHTML=podioHTML();
+  $('#camp-podio').querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+  $('#camp-puntos').innerHTML=PUNTOS.map(p=>{
+    const i=ingreso(p);
+    return `<div class="pcard"><h3>${p}</h3>
+      <div>${barHTML(i,'Ingreso de '+p).replace('class="bar"','class="bar" style="--st:var(--brand)"')}
+      <div class="barlbl"><span><b>${pc(i.pct)}</b> del ingreso meta</span><span>${money(i.acum)} de ${money(i.meta)}</span></div>${gainHTML(i)}</div>
+      ${chipsHTML(p)}
+      <button class="pcard-go" type="button" data-go="punto-${slug(p)}">Ver ${p} →</button></div>`;
+  }).join('');
+  $('#camp-puntos').querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+}
+
+/* ═══ PANE: MI PUNTO ═══ */
+let puntoActual='Avenida';
+function renderPunto(p){
+  puntoActual=p;
+  $('#punto-selector').innerHTML=PUNTOS.map(x=>`<button class="punto-btn${x===p?' active':''}" type="button" data-p="${x}" aria-pressed="${x===p}">📍 ${x}</button>`).join('');
+  $('#punto-selector').querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>go('punto-'+slug(b.dataset.p))));
+  const i=ingreso(p);
+  const tile=(n,d)=>`<div class="tile s-${d.status}"><div class="n">${n}</div>`+
+      (d.status==='done'?`<div class="v">Cumplida</div><div class="u">+${nf(-d.saldo)} sobre la meta</div>`:`<div class="v">${rate(d.rn)}</div><div class="u">por día</div><div class="h">hoy vendemos ${rate(d.r5)}</div>`)+`</div>`;
+  const tiles=tile('Todos los arroces',DATA[p].arr)+PRODUCTOS.map(pr=>tile(pr.n,DATA[p][pr.k])).join('');
+  $('#punto-detail').innerHTML=`
+    <div class="card mhead">
+      <h2>📍 ${p}</h2>
+      <div class="big">Ingreso acumulado <b>${money(i.acum)}</b> de ${money(i.meta)} · <b>${pc(i.pct)}</b> de la meta</div>
+      <div>${barHTML(i,'Ingreso de '+p).replace('class="bar"','class="bar" style="--st:var(--brand)"')}<div class="barlbl"><span>Estamos en el día ${CORTE.diaActual} de ${CORTE.diasTotal}</span><span>deberíamos ir en ${pc(TIEMPO)}</span></div>${gainHTML(i)}</div>
+    </div>
+    ${medallaHTML(p)}
+    ${enfoqueHTML(p)}
+    ${dosMetasPuntoHTML(p)}
+    ${p===estrellaPunto()?estrella(true):''}
+    <div class="card"><div class="card-title">⚡ Lo más importante para ${p}</div><div class="card-sub">Miremos esto primero.</div><div class="sig-grid">${sigHTML(p)}</div></div>
+    <div class="card"><div class="card-title">🎯 Nuestra tarea diaria hasta el 31 de diciembre</div><div class="card-sub">Unidades por día que necesitamos vender de aquí a final de campaña, y cuánto vendemos hoy.</div><div class="tiles">${tiles}</div></div>
+    ${preguntasHTML(p)}
+    <div class="card"><div class="card-title">🍗 Producto por producto</div><div class="card-sub">Primero todos los arroces juntos y luego cada producto, empezando por lo que más atención necesita.</div>
+      <div class="legend"><span><i></i> Marca: dónde deberíamos ir hoy (${pc(TIEMPO)})</span><span>▲ mejoramos · ▬ sin cambio · ▼ bajamos, frente al corte 4</span></div>${rowsHTML(p)}</div>`;
+}
+
+/* ═══ RUTAS Y ARRANQUE ═══ */
+const $ = s => document.querySelector(s);
+function slug(p){return p.toLowerCase();}
+function route(){
+  let h=''; try{h=location.hash.slice(1);}catch(e){}
+  let pane='campana';
+  if(h.indexOf('punto-')===0){const p=PUNTOS.find(x=>slug(x)===h.slice(6)); if(p){puntoActual=p;pane='punto';}}
+  else if(h==='punto'){pane='punto';}
+  $('#pane-campana').classList.toggle('active',pane==='campana');
+  $('#pane-punto').classList.toggle('active',pane==='punto');
+  $('#nav-campana').classList.toggle('active',pane==='campana');
+  $('#nav-punto').classList.toggle('active',pane==='punto');
+  if(pane==='punto') renderPunto(puntoActual);
+  window.scrollTo(0,0);
+}
+function go(name){
+  let cur=''; try{cur=location.hash.slice(1);}catch(e){}
+  if(cur===name){route();return;}
+  try{location.hash=name;}catch(e){}
+  setTimeout(()=>{ if(cur!==name) route(); },0);
+}
+window.addEventListener('hashchange',route);
+$('#nav-campana').addEventListener('click',()=>go('campana'));
+$('#nav-punto').addEventListener('click',()=>go('punto-'+slug(puntoActual)));
+
+(function init(){
+  const ing=ingreso('Red'), cb=grupo('Red','combo'), up=grupo('Red','upsell');
+  $('#hb-corte').textContent=`📅 Corte ${CORTE.numero} · datos al ${CORTE.hasta}`;
+  $('#hero-sub').textContent=`Cómo va cada punto y cada producto frente a la meta, y cuánto necesitamos vender por día hasta el 31 de diciembre. Corte 1: ${CORTE.c1.rango}. Corte 2: ${CORTE.c2.rango}. Corte 3: ${CORTE.c3.rango}. Corte 4: ${CORTE.c4.rango}. Corte 5: ${CORTE.c5.rango}.`;
+  $('#hero-cards').innerHTML=
+    `<div class="hcard gold"><div class="hc-lbl">🎯 Ingreso acumulado</div><div class="hc-val">${money(ing.acum)}</div><div class="hc-sub">${pc(ing.pct)} de ${money(ing.meta)}</div></div>`+
+    `<div class="hcard"><div class="hc-lbl">🍗 Combos</div><div class="hc-val">${nf(cb.acum)}</div><div class="hc-sub">${pc(cb.pct)} de ${nf(cb.meta)}</div></div>`+
+    `<div class="hcard"><div class="hc-lbl">⬆️ Adicionales</div><div class="hc-val">${nf(up.acum)}</div><div class="hc-sub">${pc(up.pct)} de ${nf(up.meta)}</div></div>`+
+    `<div class="hcard"><div class="hc-lbl">⏱ Tiempo</div><div class="hc-val">Día ${CORTE.diaActual} de ${CORTE.diasTotal}</div><div class="hc-sub">${pc(TIEMPO)} de la campaña</div></div>`;
+  renderCampana();
+  $('#como-1').innerHTML=comoHTML(); $('#como-2').innerHTML=comoHTML();
+  $('#footer').innerHTML=`🎄 Pollo Sorpresa · "Eso también es Navidad" · Seguimiento de campaña, datos hasta el ${CORTE.hasta} de 2026 · Pasto, Nariño<br>Elaborado por Asesoría Marketing PS`;
+  route();
+})();
+</script>
+</body>
+</html>
